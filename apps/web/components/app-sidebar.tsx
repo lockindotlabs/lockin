@@ -6,6 +6,7 @@ import {
   AppSidebarSearchCommand,
   type AppSidebarSearchNavItem,
 } from "@/components/app-sidebar-search-command"
+import { NewPlanMenu } from "@/components/home/new-plan-menu"
 import { NavFavorites } from "@/components/nav-favorites"
 import { NavMain } from "@/components/nav-main"
 import {
@@ -29,7 +30,6 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { RocketIcon } from "lucide-react"
 import type { FavoriteItem } from "@/components/nav-favorites"
 import { LogoAccent } from "@workspace/ui/components/logo-accent"
-import { Button } from "@workspace/ui/components/button"
 import { useAdminAccess } from "@/lib/admin/use-admin-access"
 import {
   Asterisk01,
@@ -38,7 +38,6 @@ import {
   Home02,
   LineChartUp03,
   List,
-  Plus,
   Target05,
 } from "@untitledui/icons"
 import { FeedbackPopover } from "./feedback-popover"
@@ -195,17 +194,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         </div>
         <SidebarHeader className="pt-0">
           <SidebarMenuItem className="flex flex-row gap-1">
-            <Button
-              variant={"outline"}
-              className="flex-1 justify-start border-sidebar-border hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
-              onClick={handleCreatePlan}
-              size={"sm"}
-            >
-              <Plus data-icon="inline-start" />
-              <span>
-                {t("app.actions.newPlan", { defaultValue: "New Plan" })}
-              </span>
-            </Button>
+            <NewPlanMenu onCreateBlankPlan={handleCreatePlan} />
 
             <AppSidebarSearchCommand
               navItems={navMain}

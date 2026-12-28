@@ -1,6 +1,6 @@
 import { parseStoredMessages } from "@/lib/server/chat-store"
 import { getCurrentDbUser } from "@/lib/server/current-db-user"
-import { serializePlanSummary } from "@/lib/server/plan-store"
+import { planSummarySteps, serializePlanSummary } from "@/lib/server/plan-store"
 import prisma from "@workspace/db"
 
 type SearchType = "all" | "chats" | "plans"
@@ -67,13 +67,7 @@ export async function GET(req: Request) {
         orderBy: { updatedAt: "desc" },
         take: limit,
         include: {
-          steps: {
-            select: {
-              id: true,
-              status: true,
-              dueDate: true,
-            },
-          },
+          steps: planSummarySteps,
         },
       })
     : []

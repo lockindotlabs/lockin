@@ -10,6 +10,7 @@ import { ChevronRight } from "@untitledui/icons"
 import { motion, MotionConfig, AnimatePresence } from "motion/react"
 import { revealEase, revealUp } from "@/lib/landing-animations"
 import { Show } from "@clerk/nextjs"
+import { DemoVideoDialog } from "@/components/demo-video-dialog"
 import {
   Accordion,
   AccordionItem,
@@ -298,15 +299,6 @@ function HeroSection() {
                 {t("landing.hero.getStarted")}
               </Button>
             </Link>
-            <Link href="/#features">
-              <Button
-                size={"lg"}
-                variant="outline"
-                className="rounded-full will-change-transform dark:border-neutral-700 dark:text-neutral-200 dark:hover:bg-neutral-800"
-              >
-                {t("landing.hero.watchDemo")}
-              </Button>
-            </Link>
           </Show>
 
           <Show when={"signed-in"}>
@@ -321,6 +313,8 @@ function HeroSection() {
               </Button>
             </Link>
           </Show>
+
+          <DemoVideoDialog />
         </motion.div>
       </section>
 

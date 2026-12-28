@@ -20,6 +20,9 @@
       "description": "LockIn là trợ lý hành động AI giúp bạn chia nhỏ công việc ngợp đầu thành các bước dễ quản lý, sau đó dẫn dắt bạn hoàn thành qua các phiên tập trung không xao nhãng.",
       "getStarted": "Bắt đầu",
       "watchDemo": "Xem demo",
+      "demoVideoTitle": "Video demo LockIn",
+      "closeDemo": "Đóng video demo",
+      "demoUnavailable": "Video demo hiện chưa khả dụng. Vui lòng thử lại sau.",
       "demoAlt": "Ứng dụng LockIn hiển thị một kế hoạch được chia nhỏ thành các nhiệm vụ có mốc thời gian cụ thể"
     },
     "introducing": {

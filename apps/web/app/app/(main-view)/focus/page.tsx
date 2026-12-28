@@ -28,7 +28,6 @@ import {
   fetchFocusBlockSettings,
   fetchPlanWithSteps,
   saveFocusBlockSettings,
-  startFocusSession,
   incompleteSteps,
   effortTodaySeconds,
   formatDuration,
@@ -41,8 +40,8 @@ import {
 import {
   detectExtensionInstalled,
   hasRememberedExtensionConnection,
-  notifyExtensionSessionStarted,
 } from "@/lib/focus/extension-bridge"
+import { startSprint } from "@/lib/focus/start-sprint"
 import DurationMismatchNotice from "./DurationMismatchNotice"
 import { TryExtensionPopover } from "@/components/try-extension-popover"
 import { Tabs, TabsList, TabsTrigger } from "@workspace/ui/components/tabs"
@@ -875,48 +874,15 @@ export default function FocusPage() {
     )
     setBlockSettings(savedBlockSettings ?? nextBlockSettings)
 
-    const session = await startFocusSession(
-      {
-        planId: setupPlan.id,
-        plannedDuration: durationSeconds,
-      },
-      getToken
-    )
+    const session = await startSprint({
+      plan: setupPlan,
+      steps: selectedSteps,
+      durationSeconds,
+      blockSettings: nextBlockSettings,
+      getToken,
+    })
 
     if (session) {
-      // Store selected steps in sessionStorage for session page
-      sessionStorage.setItem(
-        `lockin:session:${session.id}:steps`,
-        JSON.stringify(selectedSteps)
-      )
-
-      // Backup steps and session ID in localStorage for tab-recovery
-      localStorage.setItem("lockin:active_session_id", session.id)
-      localStorage.setItem(
-        `lockin:session:${session.id}:steps`,
-        JSON.stringify(selectedSteps)
-      )
-
-      // Push the start event straight to the extension so its HUD/blocking/
-      // popup mirror this sprint immediately, instead of only discovering it
-      // whenever the popup happens to open and poll the server.
-      notifyExtensionSessionStarted({
-        sessionId: session.id,
-        planId: setupPlan.id,
-        taskName: setupPlan.name,
-        duration: durationSeconds,
-        startTime: new Date(session.startedAt).getTime(),
-        blocklistHard: nextBlockSettings.blocklistHard,
-        blocklistSoft: nextBlockSettings.blocklistSoft,
-        tabGuard: nextBlockSettings.tabGuard,
-        tasks: selectedSteps.map((s) => ({
-          id: s.id,
-          label: s.title,
-          done: s.status === "DONE",
-          durationMinutes: s.estimatedMinutes,
-        })),
-      })
-
       router.push(`/app/focus/session/${session.id}`)
     }
 

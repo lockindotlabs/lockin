@@ -10,6 +10,7 @@ import {
 export function usePlanSummaries() {
   const [plans, setPlans] = React.useState<PlanSummary[]>([])
   const [isLoaded, setIsLoaded] = React.useState(false)
+  const [hasError, setHasError] = React.useState(false)
 
   React.useEffect(() => {
     let isActive = true
@@ -22,6 +23,7 @@ export function usePlanSummaries() {
           }
 
           setPlans(nextPlans)
+          setHasError(false)
           setIsLoaded(true)
         })
         .catch(() => {
@@ -30,6 +32,7 @@ export function usePlanSummaries() {
           }
 
           setPlans([])
+          setHasError(true)
           setIsLoaded(true)
         })
     }
@@ -43,5 +46,5 @@ export function usePlanSummaries() {
     }
   }, [])
 
-  return { plans, isLoaded }
+  return { plans, isLoaded, hasError }
 }

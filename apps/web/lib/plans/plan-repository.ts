@@ -37,8 +37,10 @@ export type PlanSummary = {
   updatedAt: string
   steps?: {
     id: string
+    title: string
     isCompleted: boolean
     dueDate: string | null
+    estimatedMinutes: number
   }[]
 }
 

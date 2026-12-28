@@ -121,8 +121,10 @@ export function serializePlanSummary(plan: {
   updatedAt: Date
   steps: {
     id: string
+    title: string
     status: "TODO" | "IN_PROGRESS" | "DONE" | "CANCELLED"
     dueDate: Date | null
+    estimatedMinutes: number
   }[]
 }) {
   return {
@@ -132,11 +134,25 @@ export function serializePlanSummary(plan: {
     updatedAt: plan.updatedAt.toISOString(),
     steps: plan.steps.map((step) => ({
       id: step.id,
+      title: step.title,
       isCompleted: step.status === "DONE" || step.status === "CANCELLED",
       dueDate: step.dueDate ? step.dueDate.toISOString() : null,
+      estimatedMinutes: step.estimatedMinutes,
     })),
   }
 }
+
+/** Step fields needed by serializePlanSummary, in plan order. */
+export const planSummarySteps = {
+  select: {
+    id: true,
+    title: true,
+    status: true,
+    dueDate: true,
+    estimatedMinutes: true,
+  },
+  orderBy: { order: "asc" },
+} as const
 
 export async function getOwnedPlan(userId: string, id: string) {
   return prisma.plan.findFirst({
@@ -150,7 +166,7 @@ export async function listOwnedPlans(userId: string) {
     where: { userId, deletedAt: null },
     orderBy: { updatedAt: "desc" },
     take: 50,
-    include: { steps: { select: { id: true, status: true, dueDate: true } } },
+    include: { steps: planSummarySteps },
   })
 }
 

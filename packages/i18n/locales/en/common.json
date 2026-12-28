@@ -1106,41 +1106,77 @@
       }
     },
     "home": {
-      "quickActions": {
-        "createPlan": "Create plan",
-        "breakDown": "Break it down",
-        "reviewProgress": "Review progress",
-        "studySprint": "Study Sprint"
+      "queue": {
+        "title_one": "{{count}} step today, about {{duration}}",
+        "title_other": "{{count}} steps today, about {{duration}}",
+        "plans_one": "From your one plan.",
+        "plans_other": "From {{due}} of your {{count}} plans.",
+        "overdue_one": "{{count}} step is overdue.",
+        "overdue_other": "{{count}} steps are overdue.",
+        "label": "Today's queue",
+        "progress": "{{completed}} of {{total}} steps done",
+        "morePlans_one": "Show {{count}} more plan due today",
+        "morePlans_other": "Show {{count}} more plans due today",
+        "moreSteps_one": "Show {{count}} more step",
+        "moreSteps_other": "Show {{count}} more steps",
+        "start": "Start {{duration}} sprint",
+        "pickStep": "Tick a step to start",
+        "setup": "Set time and blocked sites",
+        "addStep": "Add a step",
+        "newStep": "New step, due today",
+        "saveStep": "Add",
+        "openPlan": "Open plan",
+        "untitledStep": "Untitled step",
+        "steps": "Steps to work on"
       },
-      "quickPrompts": {
-        "createPlan": "Create a focused Sprint plan for ",
-        "breakDown": "Break this work into clear steps: ",
-        "reviewProgress": "Review current progress and suggest what to do next.",
-        "studySprint": "Create a 90-minute study Sprint for ",
-        "nextStep": "Review my plans and tell me the best next step."
+      "others": {
+        "title_one": "{{count}} other plan, nothing due today",
+        "title_other": "{{count}} other plans, nothing due today",
+        "noDates": "No dates set",
+        "noSteps": "No steps yet",
+        "all_one": "Your one open plan",
+        "all_other": "Your {{count}} open plans"
       },
-      "title": "What do you want to finish today?",
-      "subtitle": "Start with a goal, continue an old plan, or turn scattered work into a focused Sprint.",
-      "inputPlaceholder": "Describe the outcome you want...",
-      "inputHint": "AI will turn this into a plan you can act on now.",
-      "stats": {
-        "activePlans": "Active plans",
-        "dueToday": "Due today",
-        "openTasks": "Open tasks"
+      "due": {
+        "today": "Today",
+        "tomorrow": "Due tomorrow",
+        "date": "Due {{date}}",
+        "overdue": "Overdue, {{date}}"
       },
-      "today": {
-        "title": "Today",
-        "subtitle": "The most useful next step.",
-        "dueMessage": "{{count}} item needs attention today",
-        "noDeadline": "No deadline pressure today",
-        "continueHint": "Continue the most recent plan or ask AI to choose the next step.",
-        "emptyHint": "Describe a goal and LockIn will turn it into a Sprint you can start."
+      "running": {
+        "title": "Sprint running",
+        "back": "Back to sprint"
       },
-      "continue": {
-        "title": "Recent plans",
-        "viewAll": "View all plans"
+      "prompt": {
+        "label": "Plan something new",
+        "placeholder": "Describe a goal or paste the brief",
+        "submit": "Draft with AI",
+        "error": "Couldn't start the draft. Your text is still here."
       },
-      "nextStepButton": "Ask for next step"
+      "plan": {
+        "title": "What do you need to get done?"
+      },
+      "first": {
+        "title": "What have you been putting off?",
+        "description": "Describe it roughly. AI drafts short steps with time estimates, and you can start on the first one.",
+        "example1": "Study for finals",
+        "example2": "Finish my UX case study",
+        "example3": "Clean my room",
+        "template": "Start from a template",
+        "examples": "Or try one of these"
+      },
+      "clear": {
+        "title": "What do you want to get done next?",
+        "description": "Nothing is due today.",
+        "ahead": "Or get ahead"
+      },
+      "error": {
+        "title": "Your plans didn't load",
+        "description": "Check your connection, then try again.",
+        "retry": "Try again",
+        "start": "The sprint didn't start. Try again.",
+        "addStep": "The step wasn't added. Try again."
+      }
     },
     "extension": {
       "try": "Try Extension",
@@ -1150,6 +1186,12 @@
       "pitchTwo": "LockIn can remind you when you drift, redirect hard-blocked sites, and sync task progress back to Focus.",
       "pitchThree": "Install it once, connect your account, then start sprints from the web app.",
       "openStore": "Open Chrome Store"
+    },
+    "newPlanMenu": {
+      "ai": "Draft with AI",
+      "aiHint": "Describe a goal or paste a brief",
+      "blank": "Blank plan",
+      "blankHint": "Write the steps yourself"
     }
   }
 }

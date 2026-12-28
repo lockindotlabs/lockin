@@ -1095,41 +1095,77 @@
       }
     },
     "home": {
-      "quickActions": {
-        "createPlan": "Tạo kế hoạch",
-        "breakDown": "Chia nhỏ việc",
-        "reviewProgress": "Xem tiến độ",
-        "studySprint": "Sprint học tập"
+      "queue": {
+        "title_one": "{{count}} bước hôm nay, khoảng {{duration}}",
+        "title_other": "{{count}} bước hôm nay, khoảng {{duration}}",
+        "plans_one": "Từ kế hoạch duy nhất của bạn.",
+        "plans_other": "Từ {{due}} trong {{count}} kế hoạch của bạn.",
+        "overdue_one": "{{count}} bước đã quá hạn.",
+        "overdue_other": "{{count}} bước đã quá hạn.",
+        "label": "Việc hôm nay",
+        "progress": "Xong {{completed}}/{{total}} bước",
+        "morePlans_one": "Xem thêm {{count}} kế hoạch có hạn hôm nay",
+        "morePlans_other": "Xem thêm {{count}} kế hoạch có hạn hôm nay",
+        "moreSteps_one": "Xem thêm {{count}} bước",
+        "moreSteps_other": "Xem thêm {{count}} bước",
+        "start": "Bắt đầu Sprint {{duration}}",
+        "pickStep": "Chọn một bước để bắt đầu",
+        "setup": "Chỉnh thời gian và trang bị chặn",
+        "addStep": "Thêm bước",
+        "newStep": "Bước mới, hạn hôm nay",
+        "saveStep": "Thêm",
+        "openPlan": "Mở kế hoạch",
+        "untitledStep": "Bước chưa đặt tên",
+        "steps": "Các bước sẽ làm"
       },
-      "quickPrompts": {
-        "createPlan": "Tạo một kế hoạch Sprint tập trung cho ",
-        "breakDown": "Chia việc này thành các bước rõ ràng: ",
-        "reviewProgress": "Xem tiến độ hiện tại và gợi ý việc nên làm tiếp.",
-        "studySprint": "Lập một Sprint học tập 90 phút cho ",
-        "nextStep": "Xem các kế hoạch của tôi và cho biết bước tiếp theo tốt nhất."
+      "others": {
+        "title_one": "{{count}} kế hoạch khác, không có hạn hôm nay",
+        "title_other": "{{count}} kế hoạch khác, không có hạn hôm nay",
+        "noDates": "Chưa đặt ngày",
+        "noSteps": "Chưa có bước nào",
+        "all_one": "{{count}} kế hoạch đang mở",
+        "all_other": "{{count}} kế hoạch đang mở"
       },
-      "title": "Hôm nay bạn muốn hoàn thành gì?",
-      "subtitle": "Bắt đầu bằng một mục tiêu, tiếp tục kế hoạch cũ, hoặc biến việc rời rạc thành một Sprint tập trung.",
-      "inputPlaceholder": "Mô tả kết quả bạn muốn đạt được...",
-      "inputHint": "AI sẽ biến nội dung này thành kế hoạch có thể làm ngay.",
-      "stats": {
-        "activePlans": "Kế hoạch đang mở",
-        "dueToday": "Hạn hôm nay",
-        "openTasks": "Việc còn mở"
+      "due": {
+        "today": "Hôm nay",
+        "tomorrow": "Hạn ngày mai",
+        "date": "Hạn {{date}}",
+        "overdue": "Quá hạn, {{date}}"
       },
-      "today": {
-        "title": "Hôm nay",
-        "subtitle": "Bước tiếp theo hữu ích nhất.",
-        "dueMessage": "{{count}} việc cần được chú ý trong hôm nay",
-        "noDeadline": "Hôm nay chưa có áp lực deadline",
-        "continueHint": "Tiếp tục kế hoạch gần nhất hoặc nhờ AI chọn bước tiếp theo.",
-        "emptyHint": "Mô tả một mục tiêu, LockIn sẽ biến nó thành Sprint có thể bắt đầu."
+      "running": {
+        "title": "Sprint đang chạy",
+        "back": "Quay lại Sprint"
       },
-      "continue": {
-        "title": "Kế hoạch gần đây",
-        "viewAll": "Xem tất cả kế hoạch"
+      "prompt": {
+        "label": "Lên kế hoạch mới",
+        "placeholder": "Mô tả mục tiêu hoặc dán đề bài",
+        "submit": "Tạo nháp với AI",
+        "error": "Chưa tạo được bản nháp. Nội dung của bạn vẫn còn đây."
       },
-      "nextStepButton": "Hỏi bước tiếp theo"
+      "plan": {
+        "title": "Bạn cần hoàn thành việc gì?"
+      },
+      "first": {
+        "title": "Bạn đang trì hoãn việc gì?",
+        "description": "Cứ mô tả sơ qua. AI sẽ chia thành các bước ngắn kèm thời gian ước tính, và bạn có thể bắt đầu ngay bước đầu tiên.",
+        "example1": "Ôn thi cuối kỳ",
+        "example2": "Hoàn thành case study UX",
+        "example3": "Dọn phòng",
+        "template": "Bắt đầu từ mẫu có sẵn",
+        "examples": "Hoặc thử một trong các ví dụ này"
+      },
+      "clear": {
+        "title": "Tiếp theo bạn muốn hoàn thành gì?",
+        "description": "Hôm nay không có việc nào đến hạn.",
+        "ahead": "Hoặc làm trước một bước"
+      },
+      "error": {
+        "title": "Chưa tải được kế hoạch",
+        "description": "Kiểm tra kết nối rồi thử lại.",
+        "retry": "Thử lại",
+        "start": "Chưa bắt đầu được Sprint. Hãy thử lại.",
+        "addStep": "Chưa thêm được bước. Hãy thử lại."
+      }
     },
     "extension": {
       "try": "Dùng thử Extension",
@@ -1139,6 +1175,12 @@
       "pitchTwo": "LockIn có thể nhắc khi bạn mất tập trung, chuyển hướng website bị chặn cứng và đồng bộ tiến độ task về Focus.",
       "pitchThree": "Cài một lần, kết nối tài khoản, rồi bắt đầu Sprint từ web app.",
       "openStore": "Mở Chrome Store"
+    },
+    "newPlanMenu": {
+      "ai": "Tạo nháp với AI",
+      "aiHint": "Mô tả mục tiêu hoặc dán đề bài",
+      "blank": "Kế hoạch trống",
+      "blankHint": "Tự viết các bước"
     }
   }
 }

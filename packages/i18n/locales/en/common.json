@@ -25,6 +25,9 @@
       "description": "LockIn is an AI action assistant that helps you break down overwhelming work into manageable steps, then guides you through them with distraction-free focus sessions.",
       "getStarted": "Get started",
       "watchDemo": "Watch demo",
+      "demoVideoTitle": "LockIn demo",
+      "closeDemo": "Close demo",
+      "demoUnavailable": "The demo video isn't available right now. Please try again later.",
       "demoAlt": "The LockIn app showing a plan broken down into scheduled, time-boxed tasks"
     },
     "introducing": {
